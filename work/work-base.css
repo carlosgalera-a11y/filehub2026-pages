@@ -1,0 +1,70 @@
+/* Hallmark · genre: modern-minimal · theme: Wayfind · shape: app screen · scope: app · redesign: full · dealt 1/3, seed work-tool-one-person-5eb5·0ff4c80c·2027-01-02·r0 */
+/* Critique: la barra es una placa de señalética (tinta y ámbar) y lo demás es papel; los turnos son las líneas. Un solo color de acción (cobalto). */
+/* Waivers: Chivo proporcional en el cuerpo y Chivo Mono solo en horas y cifras, porque en el móvil la mono no deja sitio a los títulos. */
+/* Work: el aspecto de toda la aplicación. Va detrás de styles.css en el equipo, y calendario.html lo carga
+   solo cuando está dentro de Work (html.work). Esta hoja lleva los colores y las letras; work.css, las piezas. Si cambia un color o una letra, se cambia aquí arriba. */
+@font-face { font-family: "Chivo"; src: url("/fonts/chivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Chivo Mono"; src: url("/fonts/chivo-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --w-paper: oklch(95.5% 0.006 250); --w-paper-2: oklch(91% 0.009 250); --w-plate: oklch(99.5% 0.005 250);
+  --w-ink: oklch(16% 0.014 262); --w-ink-2: oklch(29% 0.014 262); --w-muted: oklch(45% 0.016 260);
+  --w-rule: oklch(82% 0.011 250); --w-edge: oklch(16% 0.014 262);
+  --w-blue: oklch(51% 0.22 264); --w-blue-hover: oklch(44% 0.2 264); --w-blue-text: oklch(47% 0.21 264); --w-blue-soft: oklch(93% 0.03 260); --w-blue-rule: oklch(78% 0.08 262);
+  --w-on-blue: oklch(99.5% 0.003 250);
+  --w-red: oklch(49% 0.19 27); --w-red-soft: oklch(94% 0.03 25); --w-red-rule: oklch(80% 0.08 25);
+  --w-green: oklch(45% 0.11 155); --w-green-soft: oklch(93% 0.04 155);
+  --w-ochre: oklch(47% 0.1 70); --w-ochre-soft: oklch(94% 0.05 85);
+  --w-veil: oklch(16% 0.014 262 / .55);
+  /* La placa: igual de día y de noche */
+  --w-board: oklch(16% 0.014 262); --w-board-2: oklch(25% 0.014 262); --w-board-rule: oklch(36% 0.014 262);
+  --w-board-text: oklch(97% 0.005 250); --w-board-soft: oklch(78% 0.012 255); --w-board-ink: oklch(16% 0.014 262); --w-amber: oklch(81% 0.16 82);
+  --w-white: oklch(99.5% 0.002 250);
+  /* Tipos de archivo */
+  --w-muted-solid: oklch(50% 0.03 255); --w-f-red: oklch(52% 0.2 27); --w-f-blue: oklch(51% 0.2 262); --w-f-green: oklch(50% 0.11 160); --w-f-orange: oklch(55% 0.17 42); --w-f-violet: oklch(48% 0.2 295); --w-f-teal: oklch(52% 0.1 215); --w-f-ochre: oklch(52% 0.11 80);
+  --w-sans: "Chivo", system-ui, sans-serif; --w-mono: "Chivo Mono", ui-monospace, monospace;
+  --w-side: 228px; --w-top: 60px; --w-bottom: 0px;
+}
+:root[data-theme="dark"], html[data-tema="dark"] {
+  --w-paper: oklch(15% 0.012 262); --w-paper-2: oklch(25% 0.013 262); --w-plate: oklch(19.5% 0.013 262);
+  --w-ink: oklch(96% 0.005 250); --w-ink-2: oklch(86% 0.008 250); --w-muted: oklch(71% 0.013 255);
+  --w-rule: oklch(33% 0.014 262); --w-edge: oklch(62% 0.012 255);
+  --w-blue: oklch(54% 0.21 264); --w-blue-hover: oklch(60% 0.19 264); --w-blue-text: oklch(76% 0.12 262); --w-blue-soft: oklch(27% 0.06 264); --w-blue-rule: oklch(42% 0.1 264);
+  --w-red: oklch(74% 0.14 25); --w-red-soft: oklch(26% 0.05 25); --w-red-rule: oklch(42% 0.09 25);
+  --w-green: oklch(77% 0.13 155); --w-green-soft: oklch(26% 0.04 155);
+  --w-ochre: oklch(82% 0.13 82); --w-ochre-soft: oklch(28% 0.045 80);
+  --w-veil: oklch(8% 0.01 262 / .7);
+  --w-board: oklch(11.5% 0.012 262); --w-board-2: oklch(22% 0.013 262);
+}
+
+/* ═══ Las dos partes ═══ */
+html, body { overflow-x: clip; }
+/* Señalética: todo a escuadra, sin sombras y sin rótulos en mayúsculas. */
+body *, body *::before, body *::after { border-radius: 0 !important; box-shadow: none !important; text-transform: none !important; backdrop-filter: none !important; }
+body { font-family: var(--w-sans); }
+:focus-visible { outline: 3px solid var(--w-blue-text); outline-offset: 2px; }
+::selection { background: var(--w-amber); color: var(--w-board); }
+
+/* Los nombres de color de calendario.html, tablet.html y agentes.html, traducidos a los de Work */
+html.work {
+  --ink: var(--w-ink); --muted: var(--w-muted); --soft: var(--w-muted); --line: var(--w-rule); --bg: var(--w-paper); --card: var(--w-plate); --weekend: var(--w-paper);
+  --indigo: var(--w-blue-text); --indigo-hover: var(--w-blue-hover); --indigo-soft: var(--w-blue-soft); --indigo-ring: transparent; --on-accent: var(--w-on-blue);
+  --red: var(--w-red); --emerald: var(--w-green); --bg-grad: none; --glass: var(--w-paper); --shadow: none; --shadow-lg: none; --radius: 0px;
+  --seg-bg: var(--w-paper-2); --seg-on: var(--w-plate); --line-hover: var(--w-edge); --input-bg: var(--w-plate); --input-focus-bg: var(--w-plate);
+  --overlay: var(--w-veil); --aviso-bg: var(--w-ochre-soft); --aviso-line: var(--w-ochre); --aviso-fg: var(--w-ochre);
+  --atr-fg: var(--w-red); --atr-fecha: var(--w-red); --atr-line: var(--w-red-rule);
+}
+html.work[data-tema="dark"] {
+  --ink: var(--w-ink); --muted: var(--w-muted); --soft: var(--w-muted); --line: var(--w-rule); --bg: var(--w-paper); --card: var(--w-plate); --weekend: var(--w-paper);
+  --indigo: var(--w-blue-text); --indigo-hover: var(--w-blue-hover); --indigo-soft: var(--w-blue-soft); --on-accent: var(--w-on-blue); --bg-grad: none; --glass: var(--w-paper);
+  --seg-bg: var(--w-paper-2); --seg-on: var(--w-rule); --input-bg: var(--w-paper); --input-focus-bg: var(--w-paper);
+}
+html.work, html.work[data-tema="dark"] {
+  --ev-personal-bg: var(--w-paper-2); --ev-personal-fg: var(--w-ink); --ev-equipo-bg: var(--w-blue-soft); --ev-equipo-fg: var(--w-blue-text);
+  --fondo: var(--w-paper); --tarjeta: var(--w-plate); --hueco: var(--w-paper); --borde: var(--w-rule); --texto: var(--w-ink); --suave: var(--w-ink-2); --tenue: var(--w-muted);
+  --acento: var(--w-blue); --acento-texto: var(--w-blue-text); --acento-fondo: var(--w-blue-soft); --verde: var(--w-green); --verde-fondo: var(--w-green-soft);
+  --ambar: var(--w-ochre); --ambar-fondo: var(--w-ochre-soft); --rojo: var(--w-red); --rojo-fondo: var(--w-red-soft); --gris-fondo: var(--w-paper-2);
+  --col-bg: var(--w-paper-2); --src-fh: var(--w-blue-text); --src-fh-bg: var(--w-blue-soft); --src-ag: var(--w-ochre); --src-ag-bg: var(--w-ochre-soft); --src-egs: var(--w-green); --src-egs-bg: var(--w-green-soft);
+}
+html.work body { background: var(--w-paper); font-family: var(--w-sans); }
+html.work body :is(h1, h2, h3, h4, b, button, input, select, textarea, small, .num, .n, .cuenta) { font-family: var(--w-sans); }
